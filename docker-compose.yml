@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # Service pour le développement
+  app-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+    networks:
+      - school-network
+
+  # Service pour la production (optionnel pour tester)
+  app-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    ports:
+      - "80:80"
+    environment:
+      - NODE_ENV=production
+    networks:
+      - school-network
+    profiles:
+      - production
+
+networks:
+  school-network:
+    driver: bridge
+
+volumes:
+  node_modules:

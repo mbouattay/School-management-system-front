@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  # Service de production avec nginx
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - school-network
+
+networks:
+  school-network:
+    driver: bridge
